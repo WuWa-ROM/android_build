@@ -498,7 +498,7 @@ endif
 # See envsetup.mk for a description of SCAN_EXCLUDE_DIRS
 FIND_LEAVES_EXCLUDES := $(addprefix --prune=, $(SCAN_EXCLUDE_DIRS) .repo .git)
 
-ifneq ($(LINEAGE_BUILD),)
+ifneq ($(strip $(LINEAGE_BUILD) $(filter wuwa_%,$(TARGET_PRODUCT))),)
 include vendor/lineage/config/BoardConfigLineage.mk
 endif
 
