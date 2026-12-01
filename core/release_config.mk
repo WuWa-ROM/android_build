@@ -78,6 +78,11 @@ $(foreach map,$(PRODUCT_RELEASE_CONFIG_MAPS), \
         $(eval _protobuf_map_files += $(map))) \
 )
 
+# Use the Google platform release flags with the wuwa hardware configuration.
+ifneq ($(filter wuwa_%,$(TARGET_PRODUCT)),)
+_protobuf_map_files := $(filter-out vendor/lineage/release/release_config_map.textproto,$(_protobuf_map_files))
+endif
+
 # Always generate the release config for ${TARGET_RELEASE} (and its dependencies).
 # Any others that are needed for build artifacts will be generated in Soong.
 _flags_dir:=$(OUT_DIR)/soong/release-config
